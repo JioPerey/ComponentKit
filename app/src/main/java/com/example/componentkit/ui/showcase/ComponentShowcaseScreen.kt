@@ -14,6 +14,7 @@ import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
@@ -23,6 +24,7 @@ import androidx.compose.ui.unit.dp
 import com.example.componentkit.ui.components.KitButton
 import com.example.componentkit.ui.components.KitButtonStyle
 import com.example.componentkit.ui.components.KitCard
+import com.example.componentkit.ui.components.KitRatingBar
 import com.example.componentkit.ui.components.KitSearchBar
 import com.example.componentkit.ui.components.KitTextField
 import com.example.componentkit.ui.components.Status
@@ -41,6 +43,7 @@ fun ComponentShowcaseScreen(
     var expanded by rememberSaveable { mutableStateOf(false) }
     var status by rememberSaveable { mutableStateOf(Status.Pending) }
     var query by rememberSaveable { mutableStateOf("") }
+    var rating by rememberSaveable { mutableIntStateOf(0) }
     val dynamicSupported = Build.VERSION.SDK_INT >= Build.VERSION_CODES.S
 
     Scaffold(modifier = modifier) { padding ->
@@ -90,6 +93,11 @@ fun ComponentShowcaseScreen(
             Text("My components", style = MaterialTheme.typography.titleMedium)
 
             KitSearchBar(value = query, onValueChange = { query = it })
+
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                KitRatingBar(rating = rating, onRatingChange = { rating = it })
+                Text("$rating / 5", Modifier.padding(start = 8.dp))
+            }
         }
     }
 }
