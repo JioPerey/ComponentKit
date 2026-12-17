@@ -120,3 +120,16 @@ private fun KitRatingBarPreview() {
         }
     }
 }
+
+@ThemePreviews
+@Composable
+private fun KitBadgedAvatarPreview() {
+    AppTheme(dynamicColor = false) {
+        Surface {
+            Row(Modifier.padding(16.dp), horizontalArrangement = Arrangement.spacedBy(16.dp)) {
+                KitBadgedAvatar(initials = "JP", online = true)
+                KitBadgedAvatar(initials = "AB", online = false)
+            }
+        }
+    }
+}

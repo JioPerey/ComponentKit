@@ -21,6 +21,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
+import com.example.componentkit.ui.components.KitBadgedAvatar
 import com.example.componentkit.ui.components.KitButton
 import com.example.componentkit.ui.components.KitButtonStyle
 import com.example.componentkit.ui.components.KitCard
@@ -44,7 +45,14 @@ fun ComponentShowcaseScreen(
     var status by rememberSaveable { mutableStateOf(Status.Pending) }
     var query by rememberSaveable { mutableStateOf("") }
     var rating by rememberSaveable { mutableIntStateOf(0) }
+    var online by rememberSaveable { mutableStateOf(true) }
     val dynamicSupported = Build.VERSION.SDK_INT >= Build.VERSION_CODES.S
+    val initials = name.trim()
+        .split(" ")
+        .filter { word -> word.isNotEmpty() }
+        .take(2)
+        .joinToString("") { word -> word.first().uppercase() }
+        .ifEmpty { "ST" }
 
     Scaffold(modifier = modifier) { padding ->
         Column(
@@ -97,6 +105,15 @@ fun ComponentShowcaseScreen(
             Row(verticalAlignment = Alignment.CenterVertically) {
                 KitRatingBar(rating = rating, onRatingChange = { rating = it })
                 Text("$rating / 5", Modifier.padding(start = 8.dp))
+            }
+
+            Row(
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.spacedBy(16.dp)
+            ) {
+                KitBadgedAvatar(initials = initials, online = online)
+                Text(if (online) "Online" else "Offline", Modifier.weight(1f))
+                Switch(checked = online, onCheckedChange = { online = it })
             }
         }
     }
