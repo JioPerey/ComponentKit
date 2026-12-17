@@ -133,3 +133,16 @@ private fun KitBadgedAvatarPreview() {
         }
     }
 }
+
+@ThemePreviews
+@Composable
+private fun KitSegmentedTogglePreview() {
+    AppTheme(dynamicColor = false) {
+        Surface {
+            Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                KitSegmentedToggle(options = listOf("Day", "Week"), selectedIndex = 0, onSelect = {})
+                KitSegmentedToggle(options = listOf("Day", "Week", "Month"), selectedIndex = 1, onSelect = {})
+            }
+        }
+    }
+}

@@ -27,6 +27,7 @@ import com.example.componentkit.ui.components.KitButtonStyle
 import com.example.componentkit.ui.components.KitCard
 import com.example.componentkit.ui.components.KitRatingBar
 import com.example.componentkit.ui.components.KitSearchBar
+import com.example.componentkit.ui.components.KitSegmentedToggle
 import com.example.componentkit.ui.components.KitTextField
 import com.example.componentkit.ui.components.Status
 import com.example.componentkit.ui.components.StatusChip
@@ -45,14 +46,16 @@ fun ComponentShowcaseScreen(
     var status by rememberSaveable { mutableStateOf(Status.Pending) }
     var query by rememberSaveable { mutableStateOf("") }
     var rating by rememberSaveable { mutableIntStateOf(0) }
-    var online by rememberSaveable { mutableStateOf(true) }
     val dynamicSupported = Build.VERSION.SDK_INT >= Build.VERSION_CODES.S
+    var online by rememberSaveable { mutableStateOf(true) }
     val initials = name.trim()
         .split(" ")
         .filter { word -> word.isNotEmpty() }
         .take(2)
         .joinToString("") { word -> word.first().uppercase() }
         .ifEmpty { "ST" }
+    var selectedPeriod by rememberSaveable { mutableIntStateOf(0) }
+    val periods = listOf("Day", "Week", "Month")
 
     Scaffold(modifier = modifier) { padding ->
         Column(
@@ -115,6 +118,13 @@ fun ComponentShowcaseScreen(
                 Text(if (online) "Online" else "Offline", Modifier.weight(1f))
                 Switch(checked = online, onCheckedChange = { online = it })
             }
+
+            KitSegmentedToggle(
+                options = periods,
+                selectedIndex = selectedPeriod,
+                onSelect = { selectedPeriod = it }
+            )
+            Text("Showing: ${periods[selectedPeriod]}")
         }
     }
 }
