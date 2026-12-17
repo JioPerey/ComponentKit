@@ -26,6 +26,9 @@ import com.example.componentkit.ui.components.KitTextField
 import com.example.componentkit.ui.components.Status
 import com.example.componentkit.ui.components.StatusChip
 
+// I committed ComponentShowScreen in Part D
+// because I need it in order for me to
+// test the Part D
 @Composable
 fun ComponentShowcaseScreen(
     useDynamic: Boolean,
