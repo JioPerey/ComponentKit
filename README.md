@@ -10,6 +10,9 @@ December 17, 2026
 
 This is my small UI kit made with Jetpack Compose. It has my own Material 3 theme, dynamic color for Android 12 and up, four reusable components from the code-along, a few animations, and four extra components that I built on my own. Everything is shown on one showcase screen. I will reuse this kit in the next lab.
 
+**Try it in your browser:** [Live demo on Appetize](https://appetize.io/app/b_ndzs3iz2iloomigbahij75nr3e)
+(Free plan, so the demo may be unavailable if the monthly minutes run out. You can always run it from the source or the APK.)
+
 ---
 
 ## Screenshots
